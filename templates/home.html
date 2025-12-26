@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/myproject/myproject/static/home_style.css">
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <a class="brand" href="/">
+            <span class="brand-box">B</span>
+        </a>
+
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+
+        <div class="nav-menu" id="mainNavbar">
+            <ul class="nav-links">
+                <li><a class="active" href="/">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">About</a></li>
+
+                <li>
+                    <input type="search" placeholder="Search..." class="search-input">
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="/login/" class="btn outline">Login</a>
+                    <a href="/register/" class="btn warning">Sign Up</a>
+
+                    <div class="dropdown">
+                        <button class="btn outline" onclick="toggleDropdown()">⋮</button>
+                        <ul class="dropdown-menu" id="dropdownMenu">
+                            <li>
+                                <a class="logout" href="{% url 'logout' %}">Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <a href="/login/" class="btn outline">Login</a>
+                    <a href="/register/" class="btn warning">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>
+            Welcome {{ request.user.first_name|default:request.user.username }}
+        </h2>
+        <p>You are logged in successfully.</p>
+    </div>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("mainNavbar").classList.toggle("show");
+}
+function toggleDropdown() {
+    document.getElementById("dropdownMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
