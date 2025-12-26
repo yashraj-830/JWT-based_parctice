@@ -51,7 +51,7 @@ def login_view(request):
             response = redirect('home')
 
             # ✅ ACCESS TOKEN
-            response.set_cookie(
+            response.set_cookie(          
                 key='access',
                 value=str(refresh.access_token),
                 httponly=True,
